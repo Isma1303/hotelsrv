@@ -24,6 +24,11 @@ router.get("/", async (req: Request, res: Response) => {
   res.status(result.status).json(result);
 });
 
+router.get("/detail/:reservation_id", async (req: Request, res: Response) => {
+  const result = await controller.getReservationDetail(req);
+  res.status(200).json(result);
+});
+
 router.get("/last-reservations", async (req: Request, res: Response) => {
   const result = await controller.getLastReservations();
   res.status(200).json(result);

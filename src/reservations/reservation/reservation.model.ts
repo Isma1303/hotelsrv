@@ -101,4 +101,31 @@ export class ReservationModel extends Model<
       throw error;
     }
   }
+
+  reservationDetail(reservation_id: number) {
+    try {
+      const result = knexConfig.raw(
+        `
+        SELECT rs.*, 
+        r.room_number, 
+        r.room_type,
+        rss.reservation_status_nm,
+        rss.icon,
+        py.payment_method_id,
+        py.payment_method_nm
+        FROM reservations.reservation rs
+        LEFT JOIN hotel.rooms r ON rs.room_id = r.room_id
+        LEFT JOIN reservations.reservation_status rss ON rs.reservation_status_id = rss.reservation_status_id
+        LEFT JOIN invoice.payment_method py ON rs.payment_method_id = py.payment_method_id
+        WHERE rs.reservation_id = ?
+        LIMIT 1
+        `,
+        [reservation_id]
+      );
+
+      return result.then((data) => data.rows[0]);
+    } catch (error) {
+      throw error;
+    }
+  }
 }

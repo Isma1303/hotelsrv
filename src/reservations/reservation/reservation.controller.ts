@@ -7,6 +7,7 @@ import type {
 } from "./reservation.interface.ts";
 import { ReservationModel } from "./reservation.model.ts";
 import { reservationTemplate } from "../../system/excel/reservation.template.ts";
+import { Request } from "express";
 
 export class ReservationController extends Controller<
   IReservation,
@@ -33,6 +34,24 @@ export class ReservationController extends Controller<
       return {
         statusCode: 404,
         message: `Error fetching last reservations: ${error.message}`,
+      };
+    }
+  }
+
+  async getReservationDetail(req: Request) {
+    try {
+      const { reservation_id } = req.params;
+
+      const data = await this.model.reservationDetail(Number(reservation_id));
+      return {
+        menssage: "Reservation detail fetched successfully",
+        statusCode: 200,
+        data: data,
+      };
+    } catch (error: any) {
+      return {
+        statusCode: 404,
+        message: `Error fetching reservation detail: ${error.message}`,
       };
     }
   }
