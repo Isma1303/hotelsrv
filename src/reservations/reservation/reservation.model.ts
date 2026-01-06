@@ -107,6 +107,10 @@ export class ReservationModel extends Model<
       const result = knexConfig.raw(
         `
         SELECT rs.*, 
+        h.hotel_name ,
+        p.first_name,
+        p.last_name,
+        p.phone,
         r.room_number, 
         r.room_type,
         rss.reservation_status_nm,
@@ -117,6 +121,8 @@ export class ReservationModel extends Model<
         LEFT JOIN hotel.rooms r ON rs.room_id = r.room_id
         LEFT JOIN reservations.reservation_status rss ON rs.reservation_status_id = rss.reservation_status_id
         LEFT JOIN invoice.payment_method py ON rs.payment_method_id = py.payment_method_id
+        LEFT JOIN hotel.hotels h ON rs.hotel_id = h.hotel_id
+        LEFT JOIN admin.profiles p ON rs.user_id = p.user_id
         WHERE rs.reservation_id = ?
         LIMIT 1
         `,
